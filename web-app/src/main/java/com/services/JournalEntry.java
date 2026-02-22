@@ -5,10 +5,10 @@ import java.util.ArrayList;
 
 public class JournalEntry
 {
-    String entryID;
-    String userID;
-    String title;
-    String content;
+    public String entryID;
+    public String userID;
+    public String title;
+    public String content;
     static Database db = new Database();
     static int noOfEntries = 0;
 

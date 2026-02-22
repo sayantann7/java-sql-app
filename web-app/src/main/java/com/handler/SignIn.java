@@ -7,13 +7,8 @@ import com.services.*;
 
 @WebServlet("/signin")
 public class SignIn extends HttpServlet {
-
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response)
-                         throws IOException {
-    }
     
-    protected void doPost(HttpServletRequest request,
+    public void doPost(HttpServletRequest request,
     					 HttpServletResponse response)
     					 throws IOException {
     	String userid = request.getParameter("userid");
@@ -22,10 +17,15 @@ public class SignIn extends HttpServlet {
     	response.setContentType("text/html");
     	try {
     		User signedInUser = User.signIn(userid, password);
-    		request.setAttribute("userid", signedInUser.userID);
-    		request.setAttribute("name", signedInUser.name);
-    		request.setAttribute("email", signedInUser.email);
-    		request.getRequestDispatcher("userPage.jsp").forward(request, response);
+    		
+    		Cookie useridCookie = new Cookie("userid", signedInUser.userID);
+    		response.addCookie(useridCookie);
+    		Cookie nameCookie = new Cookie("name", signedInUser.name);
+    		response.addCookie(nameCookie);
+    		Cookie emailCookie = new Cookie("email", signedInUser.email);
+    		response.addCookie(emailCookie);
+    		
+    		response.sendRedirect("/WebApp/userpage");
     	}catch(Exception e) {
     		System.out.println(e.getMessage());
     		response.getWriter().println("Error : "+e.getMessage());

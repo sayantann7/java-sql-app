@@ -24,10 +24,15 @@ public class SignUp extends HttpServlet {
     	response.setContentType("text/html");
     	try {
     		User signedUpUser = User.signUp(userid, name, email, password);
-    		request.setAttribute("userid", signedUpUser.userID);
-    		request.setAttribute("name", signedUpUser.name);
-    		request.setAttribute("email", signedUpUser.email);
-    		request.getRequestDispatcher("userPage.jsp").forward(request, response);
+    		
+    		Cookie useridCookie = new Cookie("userid", signedUpUser.userID);
+    		response.addCookie(useridCookie);
+    		Cookie nameCookie = new Cookie("name", signedUpUser.name);
+    		response.addCookie(nameCookie);
+    		Cookie emailCookie = new Cookie("email", signedUpUser.email);
+    		response.addCookie(emailCookie);
+    		
+    		response.sendRedirect("/WebApp/userpage");
     	}catch(Exception e) {
     		System.out.println(e.getMessage());
     		response.getWriter().println("Error : "+e.getMessage());
